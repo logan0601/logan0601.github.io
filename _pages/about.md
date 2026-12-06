@@ -17,20 +17,18 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-Hi there 👋.
+Hi there! 👋
 
-I am currently a PhD student in the Department of Computer Science and Technology at Tsinghua University.
+I am a Researcher at ByteDance Seed and a PhD student in the Department of Computer Science and Technology at Tsinghua University.
 
-My research interest lies in multi-modal generative models, 3D generation, computer graphics.
+My research focuses on multi-modal generation, especially 3D content generation. I am also exploring agents and RL.
 
-<span class='anchor' id='education'></span>
+<span class='anchor' id='experience'></span>
 
-# 📖 Education
+# 📖 Experience
+- *2026.11 - present*, Researcher, ByteDance Seed
 - *2022.09 - present*, PhD student, Department of Computer Science and Technology, Tsinghua University
 - *2018.09 - 2022.06*, B.Sc, Department of Computer Science and Technology, Tsinghua University
-
-# 🔬 Lab
-- *2021.09 - Present*, [Graphics and Geometric Computing Group (G2)](https://cg.cs.tsinghua.edu.cn/), Tsinghua University, China
 
 <span class='anchor' id='projects'></span>
 
@@ -106,19 +104,6 @@ Threestudio Team
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2026</div><img src='images/lafite.png' alt="LaFiTe" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-[LaFiTe: A Generative Latent Field for 3D Native Texturing](https://arxiv.org/pdf/2512.04786)
-
-Chia-Hao Chen, Zi-Xin Zou, Yan-Pei Cao, Ze Yuan, **Guan Luo**, Xiaojuan Qi, Ding Liang, Song-Hai Zhang, Yuan-Chen Guo
-
-[**Project Page**](https://vast-ai-research.github.io/LaFiTe/)
-
-- We introduce LaFiTe, a framework that addresses this challenge by learning to generate textures as a 3D generative sparse latent color field.
-
-</div>
-</div>
-
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICCV 2025</div><img src='images/ms3d.png' alt="MS3D" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 [MS3D: High-Quality 3D Generation via Multi-Scale Representation Modeling](https://openaccess.thecvf.com/content/ICCV2025/papers/Luo_MS3D_High-Quality_3D_Generation_via_Multi-Scale_Representation_Modeling_ICCV_2025_paper.pdf)
@@ -154,4 +139,4 @@ Chia-Hao Chen, Zi-Xin Zou, Yan-Pei Cao, Ze Yuan, **Guan Luo**, Xiaojuan Qi, Ding
 
 <hr />
 
-Last updated: 04/25/2026
+Last updated: 12/07/2026
