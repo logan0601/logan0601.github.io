@@ -21,7 +21,7 @@ Hi there! 👋
 
 I am a Researcher at ByteDance Seed and a PhD student in the Department of Computer Science and Technology at Tsinghua University.
 
-My research focuses on multi-modal generation, especially 3D content generation. I am also exploring agents and RL.
+My research focuses on multi-modal generation, especially 3D generation. I am also exploring agents and RL.
 
 <span class='anchor' id='experience'></span>
 
@@ -49,7 +49,7 @@ Seed3D Team
 
 <div class='paper-box'><div class='paper-box-image'><div><img src='images/seed3d.png' alt="Seed3D" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
-[Seed3D 1.0: From Images to High-Fidelity Simulation-Ready 3D Assets](https://www.seed-3d.net/seed3d.pdf)
+[Seed3D 1.0: From Images to High-Fidelity Simulation-Ready 3D Assets](https://arxiv.org/pdf/2510.19944)
 
 Seed3D Team
 
