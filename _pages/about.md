@@ -139,4 +139,4 @@ Threestudio Team
 
 <hr />
 
-Last updated: 12/07/2026
+Last updated: 2026-12-07
