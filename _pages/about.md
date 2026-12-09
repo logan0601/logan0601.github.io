@@ -28,7 +28,7 @@ My research focuses on multi-modal generation, especially 3D generation. I am al
 # 📖 Experience
 - *2026.11 - present*, Researcher, ByteDance Seed
 - *2022.09 - present*, PhD student, Department of Computer Science and Technology, Tsinghua University
-- *2018.09 - 2022.06*, B.Sc, Department of Computer Science and Technology, Tsinghua University
+- *2018.09 - 2022.06*, B.Eng., Department of Computer Science and Technology, Tsinghua University
 
 <span class='anchor' id='projects'></span>
 
