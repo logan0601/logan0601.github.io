@@ -1,0 +1,591 @@
+---
+layout: note
+title: "Differential Manifolds"
+permalink: /notes/math/differential-manifolds/
+author_profile: false
+topic: Math
+illustration: /images/note-manifold.svg
+description: "Euclidean spaces, tangent vectors, and the exterior algebra of multicovectors."
+sections:
+  - id: euclidean-spaces
+    title: "Euclidean Spaces"
+    children:
+      - id: definitions
+        title: "Definitions"
+      - id: taylors-theorem-with-remainder
+        title: "Taylor’s Theorem with Remainder"
+      - id: tangent-vectors-as-derivatives
+        title: "Tangent Vectors as Derivatives"
+      - id: germs-of-functions
+        title: "Germs of Functions"
+      - id: derivations-at-a-point
+        title: "Derivations at a Point"
+      - id: vector-fields
+        title: "Vector Fields"
+      - id: vector-fields-as-derivations
+        title: "Vector Fields as Derivations"
+      - id: the-exterior-algebra-of-multicovectors
+        title: "The Exterior Algebra of Multicovectors"
+      - id: multilinear-functions
+        title: "Multilinear Functions"
+      - id: symmetrizing-and-alternating-operators
+        title: "Symmetrizing and Alternating Operators"
+      - id: the-wedge-product
+        title: "The Wedge Product"
+      - id: k-covectos-basis
+        title: "k-Covectos basis"
+---
+
+<p>该文章是看 An Introduction to Manifolds <span class="citation"
+data-cites="tu2011manifolds">(Tu 2011)</span> 的学习笔记。</p>
+<h2 id="euclidean-spaces">Euclidean Spaces</h2>
+<p>欧氏空间是所有流形的原型。其特殊之处在于包含一套标准的全局坐标。使得在<span
+class="math inline">\(\mathbb{R}^n\)</span>上的所有构造都可以用标准坐标来定义，但这也混淆了哪些概念是流形内在蕴含的。普遍的流形定义是没有标准坐标的，因此只有独立于坐标的概念在流形上才有意义。本章的目的在于把<span
+class="math inline">\(\mathbb{R}^n\)</span>上的微积分转泛化到坐标独立的定义。如，将切线向量定义为一个函数的微分，而非全局坐标下的方向或者一列数字。本章核心的两个概念：楔积(wedge
+product)和外导数(exterior derivative).</p>
+<h3 id="definitions">Definitions</h3>
+<p><strong><span class="math inline">\(\mathcal{C}^k\)</span></strong>:
+一个函数<span
+class="math inline">\(f:U\rightarrow\mathbb{R}\)</span>被认为在p点k-阶连续可微，如果其微分 <a
+href="#eq:deriv_ck" data-reference-type="ref"
+data-reference="eq:deriv_ck">(1)</a>在p点存在且连续，其中<span
+class="math inline">\(j\leq k\)</span>。 <span id="eq:deriv_ck"></span><span class="math display">\[\frac{\partial^j f}{\partial
+x^{i_1}\cdots\partial x^{i_j}}\tag{1}\]</span></p>
+<p><strong><span
+class="math inline">\(\mathcal{C}^\infty\)</span></strong>:
+一个函数对于任意<span class="math inline">\(k\)</span>，都是<span
+class="math inline">\(\mathcal{C}^k\)</span>的，通常认为“smooth”和“<span
+class="math inline">\(\mathcal{C}^\infty\)</span>”是等价的。</p>
+<p><strong>实解析(real-analytic)</strong>: 一个函数<span
+class="math inline">\(f\)</span>在<span
+class="math inline">\(p\)</span>点是实解析的，如果在其邻域内等于函数在<span
+class="math inline">\(p\)</span>点的泰勒级数，即式 <a
+href="#eq:real_analytic" data-reference-type="ref"
+data-reference="eq:real_analytic">(2)</a>。显然，一个实解析的函数必然是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>，但反之未必，如 <a
+href="#example:real_analytic" data-reference-type="ref"
+data-reference="example:real_analytic">(3)</a>。
+<span id="eq:real_analytic"></span><span class="math display">\[\begin{aligned}
+    f(x)=f(p)+\sum_i&amp;\frac{\partial f}{\partial
+x^i}(p)(x^i-p^i)+\frac{1}{2!}\sum_{i,j}\frac{\partial^2 f}{\partial
+x^i\partial x^j}(p)(x^i-p^i)(x^j-p^j)\\
+    &amp;+\cdots+\frac{1}{k!}\sum_{i_1,...,i_k}\frac{\partial^k
+f}{\partial x^{i_1}\cdots\partial
+x^{i_k}}(p)(x^{i_1}-p^{i_1})\cdots(x^{i_k}-p^{i_k})+\cdots
+\end{aligned}\tag{2}\]</span> <span id="example:real_analytic"></span><span class="math display">\[\begin{aligned}
+    f(x)=\left\{\begin{matrix}e^{-1/x} &amp; \text{for } x&gt;0,
+\\0&amp; \text{for } x\leq0\end{matrix}\right.
+
+\end{aligned}\tag{3}\]</span></p>
+<h3 id="taylors-theorem-with-remainder">Taylor’s Theorem with
+Remainder</h3>
+<p><strong>Star-shaped</strong>: 在<span
+class="math inline">\(p\)</span>点的邻域，且该集合内任意点<span
+class="math inline">\(x\)</span>，<span
+class="math inline">\(p\)</span>和<span
+class="math inline">\(x\)</span>的连线段都在集合内。</p>
+<p><strong>Theorem</strong>: 设<span
+class="math inline">\(f\)</span>在关于<span
+class="math inline">\(p\)</span>点的star-shaped集合<span
+class="math inline">\(U\)</span>内是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的，则存在函数<span
+class="math inline">\(g_1(x),...,g_n(x)\in\mathcal{C}^\infty(U)\)</span>，使得 <a
+href="#eq:taylor_theorem" data-reference-type="ref"
+data-reference="eq:taylor_theorem">(4)</a>成立。 <span id="eq:taylor_theorem"></span><span class="math display">\[f(x)=f(p)+\sum_{i=1}^n(x^i-p^i)g_i(x),g_i(p)=\frac{\partial
+f}{\partial x^i}(p)\tag{4}\]</span> 其中，函数<span
+class="math inline">\(g_i(x)\)</span>的定义如 <a
+href="#eq:taylor_theorem_g" data-reference-type="ref"
+data-reference="eq:taylor_theorem_g">(5)</a>所示。
+<span id="eq:taylor_theorem_g"></span><span class="math display">\[g_i(x)=\int_0^1\frac{\partial f}{\partial
+x^i}(p+t(x-p))dt\tag{5}\]</span> 不妨令<span
+class="math inline">\(n=1\)</span>和<span
+class="math inline">\(p=0\)</span>，则上式 <a href="#eq:taylor_theorem"
+data-reference-type="ref"
+data-reference="eq:taylor_theorem">(4)</a>简化如下，且<span
+class="math inline">\(g\)</span>函数同样满足<span
+class="math inline">\(\mathcal{C}^\infty\)</span>，则可以同样进行展开
+<span class="math display">\[f(x)=f(0)+xg_1(x),\
+\  g_i(x)=g_i(0)+xg_{i+1}(x)\]</span> 从而有 <span class="math display">\[\begin{aligned}
+    f(x)&amp;=f(0)+x(g_1(0)+xg_2(x))\\
+    &amp;=f(0)+xg_1(0)+x^2(g_2(0)+xg_3(x))\\
+    &amp;=f(0)+g_1(0)x+g_2(0)x^2+\cdots+g_i(0)x^i+g_{i+1}(x)x^{i+1}
+\end{aligned}\]</span> 反复进行微分可得 <span class="math display">\[\begin{aligned}
+    g_k(0)=\frac{1}{k!}f^{(k)}(0),\ \ k=1,2,...,i
+\end{aligned}\]</span></p>
+<h3 id="tangent-vectors-as-derivatives">Tangent Vectors as
+Derivatives</h3>
+<p><strong>Directional Derivatives</strong>: 设一条线穿过<span
+class="math inline">\(p=(p^1,...,p^n)\)</span>，方向为<span
+class="math inline">\(v=&lt;v^1,...,v^n&gt;\)</span>，则有线上的点参数化为<span
+class="math inline">\(c(t)=(p^1+tv^1,...,p^n+tv^n)\)</span>，对于<span
+class="math inline">\(p\)</span>点邻域内的光滑函数<span
+class="math inline">\(f\)</span>，其方向导数的定义如 <a
+href="#def:directional_deriv" data-reference-type="ref"
+data-reference="def:directional_deriv">(6)</a>。
+<span id="def:directional_deriv"></span><span class="math display">\[D_vf=\lim_{t\rightarrow0}\frac{f(c(t))-f(p)}{t}=\frac{d}{dt}|_{t=0}f(c(t))\tag{6}\]</span>
+根据链式法则，我们可知 <span class="math display">\[D_vf=\sum_[i=1]^n\frac{dc^i}{dt}(0)\frac{\partial
+f}{\partial x^i}(p)=\sum_{i=1}^nv^i\frac{\partial f}{\partial
+x^i}(p)\]</span> 因此，方向<span class="math inline">\(v\)</span>在<span
+class="math inline">\(p\)</span>点上定义了一个对于函数<span
+class="math inline">\(f\)</span>的操作。 <span id="def:directional_deriv_explicit"></span><span class="math display">\[D_v=\sum v^i\frac{\partial}{\partial
+x^i}|_p\tag{7}\]</span> 这种将方向<span
+class="math inline">\(v\)</span>映射方向导数<span
+class="math inline">\(D_v\)</span>提供了一种将切线方向描述为函数算子的方式。</p>
+<h3 id="germs-of-functions">Germs of Functions</h3>
+<p><strong>equivalence relation</strong>: 在<span
+class="math inline">\(S\)</span>上的等价关系是<span
+class="math inline">\(S\times
+S\)</span>的子集，满足自反性、对称性和传递性。</p>
+<p><strong>algebra</strong>: 算数是定义在域<span
+class="math inline">\(K\)</span>上的向量空间<span
+class="math inline">\(A\)</span>，且有乘法定义。 <span class="math display">\[\mu:A\times A\rightarrow A\]</span>
+且满足结合律、分配律和同质律，即对于<span class="math inline">\(a,b,c\in
+A, r\in K\)</span>，有 <span class="math display">\[\begin{aligned}
+    &amp;(a\cdot b)\cdot c=a\cdot(b\cdot c)\\
+    &amp;(a+b)\cdot c=a\cdot c+b\cdot c,a\cdot(b+c)=a\cdot b+a\cdot c\\
+    &amp;r(a\cdot b)=(ra)\cdot b=a\cdot(rb)
+\end{aligned}\]</span></p>
+<p><strong>linear map</strong>: 定义在域<span
+class="math inline">\(K\)</span>上，从向量空间<span
+class="math inline">\(V\)</span>到<span
+class="math inline">\(W\)</span>的映射<span
+class="math inline">\(L\)</span>满足对于<span class="math inline">\(r\in
+K, u,v\in V\)</span> <span class="math display">\[L(u+v)=L(u)+L(v),
+L(rv)=rL(v)\]</span></p>
+<p><strong>algebra homomorphism</strong>:
+定义在域K的algebra上的线性映射<span class="math inline">\(L:A\rightarrow
+A&#39;\)</span>，且满足算数乘法<span
+class="math inline">\(L(ab)=L(a)L(b), a,b\in A\)</span>。</p>
+<h3 id="derivations-at-a-point">Derivations at a Point</h3>
+<p>对于<span class="math inline">\(p\)</span>点任意切向量<span
+class="math inline">\(v\)</span>，方向导数提供了一个将<span
+class="math inline">\(\mathcal{C}^\infty\)</span>函数到实数的映射<span
+class="math inline">\(D_v:\mathcal{C}_p^\infty\rightarrow\mathbb{R}\)</span>。根据定义 <a
+href="#def:directional_deriv_explicit" data-reference-type="ref"
+data-reference="def:directional_deriv_explicit">(7)</a>，方向导数是线性映射，且满足莱布尼茨规则 <a
+href="#eq:leibniz_rule" data-reference-type="ref"
+data-reference="eq:leibniz_rule">(8)</a>。 <span id="eq:leibniz_rule"></span><span class="math display">\[D_v(fg)=(D_vf)g(p)+f(p)(D_vg)\tag{8}\]</span></p>
+<p>通常来说，任何线性映射<span
+class="math inline">\(D_v:\mathcal{C}_p^\infty\rightarrow\mathbb{R}\)</span>且满足莱布尼茨 <a
+href="#eq:leibniz_rule" data-reference-type="ref"
+data-reference="eq:leibniz_rule">(8)</a>被称为<span
+class="math inline">\(p\)</span>点上的微分，将<span
+class="math inline">\(p\)</span>点上所有微分组成的集合表示为<span
+class="math inline">\(D_p(\mathbb{R}^n)\)</span>，该集合实际上为实向量空间，由于任意两个微分的和、和常量的乘法仍为<span
+class="math inline">\(p\)</span>点上的微分。至此我们知道方向导数是切线空间<span
+class="math inline">\(T_p(\mathbb{R}^n)\)</span>到微分空间<span
+class="math inline">\(D_p(\mathbb{R}^n)\)</span>的线性映射。 <span class="math display">\[\phi:T_p(\mathbb{R}^n)\rightarrow
+D_p(\mathbb{R}^n), v\mapsto D_v=\sum v^i\frac{\partial}{\partial
+x^i}|_p\]</span></p>
+<p>以下我们证明从切线空间到微分空间映射是双射，只需要证明任意微分都可以映射回方向即可。根据定义 <a
+href="#eq:taylor_theorem" data-reference-type="ref"
+data-reference="eq:taylor_theorem">(4)</a>和莱布尼茨规则 <a
+href="#eq:leibniz_rule" data-reference-type="ref"
+data-reference="eq:leibniz_rule">(8)</a>可得 <span class="math display">\[Df(x)=D(f(p)+\sum(x^i-p^i)g_i(x))=\sum(Dx^i)g_i(p)+\sum(p^i-p^i)Dg_i(x)=\sum(Dx^i)\frac{\partial
+f}{\partial x^i}(p)\]</span> 从而可得<span
+class="math inline">\(D=D_v\)</span>对于<span
+class="math inline">\(v=&lt;Dx^1,...,Dx^n&gt;\)</span>。上述定理说明在<span
+class="math inline">\(p\)</span>点的切线向量和微分是一一对应的，在切线空间的标准基展开可以对应为微分上展开
+<span class="math display">\[v=\sum v^i\frac{\partial}{\partial
+x^i}|_p\]</span></p>
+<h3 id="vector-fields">Vector Fields</h3>
+<p>由于切向量空间<span class="math inline">\(T_p(R^n)\)</span>有基<span
+class="math inline">\(\{\partial/\partial
+x^i|_p\}\)</span>，任何切向量都可以表示成线性组合。 <span class="math display">\[X_p=\sum a^i\frac{\partial}{\partial
+x^i}|_p\]</span> 我们认为如果系数<span
+class="math inline">\(a^i\)</span>在子集<span
+class="math inline">\(U\)</span>上是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的，则向量域在<span
+class="math inline">\(U\)</span>上是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的。</p>
+<p><strong>Multiplication</strong>:
+函数和向量域的乘法定义为逐点的乘法。<span
+class="math inline">\((fX)_p=f(p)X_p\)</span>，如果向量域是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>，函数<span
+class="math inline">\(f\)</span>是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的，则<span
+class="math inline">\(fX=\sum(fa^i)\partial/\partial x^i\)</span>是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>。</p>
+<p><strong><span
+class="math inline">\(\mathfrak{F}(U)\)</span></strong>: 开集上所有<span
+class="math inline">\(\mathcal{C}^\infty\)</span>函数的环组成的集合。</p>
+<p><strong><span
+class="math inline">\(\mathfrak{X}(U)\)</span></strong>: 开集上所有<span
+class="math inline">\(\mathcal{C}^\infty\)</span>向量域组成的集合。</p>
+<p><strong>R-module</strong>: <span
+class="math inline">\(R\)</span>是一个可交换环，则左R-module是一个带常量乘法映射的阿贝尔群，满足结合律、有单位元、分配律，即对于<span
+class="math inline">\(r,s\in R, a,b\in A\)</span>。 <span class="math display">\[(rs)a=r(sa), 1a=a, (r+s)a=ra+sa,
+r(a+b)=ra+rb\]</span></p>
+<p><strong>R-module homomorphism</strong>: 设<span
+class="math inline">\(A\)</span>和<span
+class="math inline">\(A&#39;\)</span>是R-modules，则同态是从<span
+class="math inline">\(A\)</span>到<span
+class="math inline">\(A&#39;\)</span>的映射<span
+class="math inline">\(f:A\rightarrow
+A&#39;\)</span>，同时保留了加法和常量乘法，即对于<span
+class="math inline">\(a,b\in A, r\in R\)</span>。 <span class="math display">\[f(a+b)=f(a)+f(b), f(ra)=rf(a)\]</span></p>
+<h3 id="vector-fields-as-derivations">Vector Fields as Derivations</h3>
+<p>我们定义向量域的导数为<span
+class="math inline">\(Xf\)</span>，对于<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的向量域<span
+class="math inline">\(X\)</span>和函数<span
+class="math inline">\(f\)</span>,<span
+class="math inline">\((Xf)(p)=X_pf\)</span>，由<span
+class="math inline">\(X=\sum a^i\partial/\partial x^i\)</span>，我们得到
+<span id="eq:vector_field_deriv"></span><span class="math display">\[(Xf)(p)=\sum a^i(p)\frac{\partial
+f}{\partial x^i}(p)\tag{9}\]</span> 上式 <a
+href="#eq:vector_field_deriv" data-reference-type="ref"
+data-reference="eq:vector_field_deriv">(9)</a>说明了<span
+class="math inline">\(Xf\)</span>同样是<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的函数，且存在<span
+class="math inline">\(R-linear\)</span>映射<span
+class="math inline">\(f\mapsto
+Xf\)</span>，显然该操作的莱布尼茨规则如下。 <span class="math display">\[X(fg)=(Xf)g+f(Xg)\]</span></p>
+<p>如果<span class="math inline">\(A\)</span>是域<span
+class="math inline">\(K\)</span>上的算数，则在<span
+class="math inline">\(A\)</span>上的导数是K-linear映射<span
+class="math inline">\(D\)</span>，使得 <span class="math display">\[D(ab)=(Da)b+aDb\ \ \text{for all } a,b\in
+A\]</span> 由于<span
+class="math inline">\(A\)</span>上的导数在加法和常量乘法下封闭，因此组成集合表示为<span
+class="math inline">\(\text{Der}(A)\)</span>，因此一个<span
+class="math inline">\(\mathcal{C}^\infty\)</span>上的向量域生成了一个算数<span
+class="math inline">\(\mathcal{C}^\infty(U)\)</span>上的导数，即 <span class="math display">\[\varphi:\mathfrak{X}(U)\rightarrow
+\text{Der}(\mathcal{C}^\infty(U)), X\mapsto(f\mapsto Xf)\]</span></p>
+<p>正如所有切线向量可以表示为逐点的导数(一个从<span
+class="math inline">\(\mathcal{C}^\infty\)</span>到<span
+class="math inline">\(\mathcal{R}\)</span>的映射)，向量域可以表示为算数<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的导数(一个从<span
+class="math inline">\(\mathcal{C}^\infty\)</span>到<span
+class="math inline">\(\mathcal{C}^\infty\)</span>的映射)。</p>
+<h3 id="the-exterior-algebra-of-multicovectors">The Exterior Algebra of
+Multicovectors</h3>
+<p><strong>multicovectors of degree k(k-covectors)</strong>:
+具有k个自变量的多元线性函数，其自变量间具有反对称性或者交替性质，即交换两个自变量的顺序，函数的符号会改变，常见的如矩阵的行列式和向量的叉积。</p>
+<p><strong>wedge product</strong>:
+楔积是叉积在n维向量空间的共向量操作的泛化。</p>
+<p><strong>Hom(V, W)</strong>: 如果<span
+class="math inline">\(V\)</span>和<span
+class="math inline">\(W\)</span>均为实向量空间，我们用<span
+class="math inline">\(\text{Hom}(V,W)\)</span>表示所有线性映射<span
+class="math inline">\(f:V\rightarrow W\)</span>的集合。</p>
+<p><strong>dual space</strong>: 设<span
+class="math inline">\(V\)</span>是实向量空间，其对偶空间<span
+class="math inline">\(V^\vee\)</span>定义为<span
+class="math inline">\(V^\vee=\text{Hom}(V,\mathbb{R})\)</span>，对偶空间的元素被称为向量空间<span
+class="math inline">\(V\)</span>上的covectors或者1-covectors。</p>
+<p><strong>dual space basis</strong>: 以后假设<span
+class="math inline">\(V\)</span>是有限实向量空间，其一组基为<span
+class="math inline">\(e_1,...,e_n\)</span>，则任意元素可以唯一表示为线性组合<span
+class="math inline">\(v=\sum v^ie_i, v^i\in\mathbb{R}\)</span>，设<span
+class="math inline">\(\alpha^i:V\rightarrow\mathbb{R}\)</span>为线性映射选取出第i个坐标，即<span
+class="math inline">\(\alpha^i(v)=v^i\)</span>，则<span
+class="math inline">\(\alpha^1,...,\alpha^n\)</span>构成了对偶空间的一组基。进一步的说明有限维向量空间和其对偶空间的维度相同。</p>
+<p>证明: 对于任意线性函数<span class="math inline">\(f\in
+V^\vee\)</span>和<span class="math inline">\(v=\sum v^ie_i\in
+V\)</span>，有 <span class="math display">\[f(v)=\sum v^if(e_i)=\sum
+f(e_i)\alpha^i(v)\Rightarrow f=\sum f(e_i)\alpha^i\]</span>
+且这组线性函数间相互独立，设<span class="math inline">\(\sum
+c_i\alpha^i=0\)</span>，则分别施加向量<span
+class="math inline">\(e_j\)</span>，有 <span class="math display">\[0=\sum_ic_i\alpha^i(e_j)=\sum_ic_i\delta_j^i=c_j,
+j=1,...,n\]</span></p>
+<p><strong>permutation</strong>: 一个转置<span
+class="math inline">\(\sigma\)</span>是在集合<span
+class="math inline">\(A=\{1,...,k\}\)</span>上的重排序映射满足<span
+class="math inline">\(\sigma: A\rightarrow
+A\)</span>，循环转置若满足<span
+class="math inline">\(\sigma(a_1)=a_2,...,\sigma(a_r)=a_1\)</span>，并保持其余元素不变，则称为r-cycle，一般的转置可以表示为
+<span class="math display">\[\sigma=\begin{bmatrix}1&amp;2&amp;3&amp;4&amp;5\\2&amp;4&amp;5&amp;1&amp;3\end{bmatrix}\]</span></p>
+<p><strong>the sign of permutation</strong>:
+转置的符号由其分解得到的不相交的循环转置的个数决定，奇数为-1，偶数为+1，记录一个转置后对应序列的逆序数为<span
+class="math inline">\(\text{\# inversions}\)</span>，则有 <span class="math display">\[\text{sgn}(\sigma)=(-1)^{\text{\# inversions}},\
+\ \text{sgn}(\sigma\tau)=\text{sgn}(\sigma)\text{sgn}(\tau)\]</span></p>
+<h3 id="multilinear-functions">Multilinear Functions</h3>
+<p><strong>k-linear(k-tensor)</strong>: 用<span
+class="math inline">\(V^k=V\times V\times\cdots\times
+V\)</span>表示k个相同实向量空间的笛卡尔积，一个函数<span
+class="math inline">\(f:V^k\rightarrow\mathbb{R}\)</span>被称为k-linear如果对k个自变量中的任意变量满足线性条件，所有在<span
+class="math inline">\(V\)</span>上的k-tensors记为<span
+class="math inline">\(L_k(V)\)</span>，k为函数<span
+class="math inline">\(f\)</span>的度(degree)。例如两个向量的点乘是bilinear的，n维矩阵的行列式(看成一个函数作用在n个列向量)是n-linear的。
+<span class="math display">\[f(...,av+bw,...)=af(...,v,...)+bf(...,w,...),
+a,b\in\mathbb{R}, v,w\in V\]</span></p>
+<p><strong>symmetric of k-linear function</strong>:
+一个k-linear的函数被称为是对称如果满足 <span class="math display">\[f(\nu_{\sigma(1)},...,\nu_{\sigma(k)})=f(\nu_1,...,\nu_k)\]</span></p>
+<p><strong>alternating of k-linear function</strong>:
+一个k-linear的函数被称为是交换如果满足 <span class="math display">\[f(\nu_{\sigma(1)},...,\nu_{\sigma(k)})=\text{sgn}(\sigma)f(\nu_1,...,\nu_k)\]</span></p>
+<p><strong>alternating k-tensors(k-covectors)</strong>: 在向量空间<span
+class="math inline">\(V\)</span>上所有可交换的k-linear函数组成的空间，记为<span
+class="math inline">\(A_k(V)\)</span>，<span
+class="math inline">\(A_0(V)\)</span>为<span
+class="math inline">\(\mathbb{R}\)</span>。</p>
+<p><strong>permutation action on multilinear functions</strong>: 设<span
+class="math inline">\(f\)</span>是一个向量空间<span
+class="math inline">\(V\)</span>上的一个k-linear函数，<span
+class="math inline">\(\sigma\)</span>是<span
+class="math inline">\(S_k\)</span>中的一个转置，则定义一个新的k-linear的函数<span
+class="math inline">\(\sigma f\)</span>为 <span class="math display">\[(\sigma
+f)(v_1,...,v_k)=f(v_{\sigma(1)},...,v_{\sigma(k)})\]</span></p>
+<p>对于任意转置<span class="math inline">\(\sigma\in
+S_k\)</span>，若<span
+class="math inline">\(f\)</span>是对称的，则有<span
+class="math inline">\(\sigma f=f\)</span>，若<span
+class="math inline">\(f\)</span>是可交换的，则有<span
+class="math inline">\(\sigma f=(\text{sgn
+}\sigma)f\)</span>，若只有一个自变量，则转置群是单位群，1-linear函数既是对称也是可交换的，即<span
+class="math inline">\(A_1(V)=L_1(V)=V^\vee\)</span>。</p>
+<p>对于转置<span class="math inline">\(\sigma, \tau\in
+S_k\)</span>，<span class="math inline">\(f\)</span>是<span
+class="math inline">\(V\)</span>上的k-linear函数，则有<span
+class="math inline">\(\tau(\sigma f)=(\tau\sigma)f\)</span>。 <span class="math display">\[\begin{aligned}
+    \tau(\sigma f)(v_1,...,v_k)&amp;=(\sigma
+f)(v_{\tau(1)},...,v_{\tau(k)})\\
+    &amp;=(\sigma f)(w_1,...,w_k)\ \ \text{letting }w_i=v_{\tau(i)}\\
+    &amp;=f(w_{\sigma(1)},...,w_{\sigma(k)})\\
+    &amp;=f(v_{\tau(\sigma(1))},...,v_{\tau(\sigma(k))})=f(v_{(\tau\sigma)(1)},...,v_{(\tau\sigma)(k)})\\
+    &amp;=(\tau\sigma)f(v_1,...,v_k)
+\end{aligned}\]</span></p>
+<p><strong>left action</strong>: 对于群<span
+class="math inline">\(G\)</span>和集合<span
+class="math inline">\(X\)</span>，一个映射<span
+class="math inline">\(G\times X\rightarrow X, (\sigma,
+x)\mapsto\sigma\cdot x\)</span>被称为左作用如果(e是单位元素) <span class="math display">\[e\cdot x=x,\tau\cdot(\sigma\cdot
+x)=(\tau\sigma)\cdot x, \tau,\sigma\in G, x\in X\]</span></p>
+<p>在这种语境下，转置群<span
+class="math inline">\(S_k\)</span>对向量空间<span
+class="math inline">\(V\)</span>上的k-linear函数集<span
+class="math inline">\(L_k(V)\)</span>同样是一种左作用。</p>
+<p><strong>right action</strong>: 类似于左作用的定义，一个对于群<span
+class="math inline">\(G\)</span>和集合<span
+class="math inline">\(X\)</span>的映射<span
+class="math inline">\(X\times G\rightarrow X\)</span>使得 <span class="math display">\[x\cdot
+e=x,(x\cdot\sigma)\cdot\tau=x\cdot(\sigma\tau), \tau,\sigma\in G, x\in
+X\]</span></p>
+<h3 id="symmetrizing-and-alternating-operators">Symmetrizing and
+Alternating Operators</h3>
+<p>设<span class="math inline">\(f\)</span>是向量空间<span
+class="math inline">\(V\)</span>上的k-linear函数，则可以根据f构造对称函数<span
+class="math inline">\(Sf\)</span>和可交换的函数<span
+class="math inline">\(Af\)</span>，定义如下 <span class="math display">\[\begin{aligned}
+    (Sf)(v_1,...,v_k)&amp;=\sum_{\sigma\in S_k}\sigma f=\sum_{\sigma\in
+S_k}f(v_{\sigma(1)},...,v_{\sigma(k)})\\
+    (Af)(v_1,...,v_k)&amp;=\sum_{\sigma\in S_k}(\text{sgn}\sigma)\sigma
+f=\sum_{\sigma\in
+S_k}(\text{sgn}\sigma)f(v_{\sigma(1)},...,v_{\sigma(k)})
+\end{aligned}\]</span></p>
+<p>以下证明<span
+class="math inline">\(Af\)</span>是可交换的k-linear函数。 <span class="math display">\[\tau(Af)=\sum_{\sigma\in
+S_k}(\text{sgn}\sigma)\tau(\sigma f)=\sum_{\sigma\in
+S_k}(\text{sgn}\sigma)(\tau\sigma)f
+    =(\text{sgn}\tau)\sum_{\sigma\in
+S_k}(\text{sgn}\tau\sigma)(\tau\sigma)f=(\text{sgn}\tau)Af\]</span>
+若<span class="math inline">\(f\)</span>本身为可交换函数，则<span
+class="math inline">\(Af=\sum(\text{sgn}\sigma)\sigma
+f=\sum(\text{sgn}\sigma)(\text{sgn}\sigma)f=(k!)f\)</span>。</p>
+<p><strong>tensor product</strong>: 设<span
+class="math inline">\(f\)</span>是一个k-linear的函数、<span
+class="math inline">\(g\)</span>是一个l-linear的函数，则定义他们的张量积是一个(k+l)-linear的函数<span
+class="math inline">\(f\otimes g\)</span> <span class="math display">\[(f\otimes
+g)(v_1,...,v_{k+l})=f(v_1,...,v_k)g(v_{k+1},...,v_{k+l})\]</span></p>
+<p>设<span class="math inline">\(e_1,...,e_n\)</span>是向量空间<span
+class="math inline">\(V\)</span>的一组基，<span
+class="math inline">\(\alpha^1,...,\alpha^n\)</span>是对偶空间<span
+class="math inline">\(V^\vee\)</span>的一组基，而<span
+class="math inline">\(&lt;,&gt;:V\times
+V\rightarrow\mathbb{R}\)</span>是一个bilinear映射，不妨设<span
+class="math inline">\(g_{ij}=&lt;e_i,e_j&gt;\in\mathbb{R}\)</span>，对于<span
+class="math inline">\(v=\sum v^ie_i,w=\sum w^ie_i\)</span>，则有 <span class="math display">\[&lt;v,w&gt;=\sum
+v^iw^j&lt;e_i,e_j&gt;=\sum\alpha^i(v)\alpha^j(w)g_{ij}=\sum
+g_{ij}(\alpha^i\otimes\alpha^j)(v,w)\]</span>
+这种表示后续作为微分几何中向量空间的内积的描述。</p>
+<h3 id="the-wedge-product">The Wedge Product</h3>
+<p><strong>wedge product(exterior product)</strong>:
+对于两个可交换的多线性函数<span class="math inline">\(f\)</span>和<span
+class="math inline">\(g\)</span>，我们希望构造出新的可交换函数，对<span
+class="math inline">\(f\in A_k(V), g\in A_\ell(V)\)</span>，由于<span
+class="math inline">\(f\)</span>和<span
+class="math inline">\(g\)</span>均为 <span class="math display">\[f\wedge g=\frac{1}{k!\ell!}A(f\otimes g)\]</span>
+更显式地表示 <span class="math display">\[(f\wedge
+g)(v_1,...,v_{k+\ell})=\frac{1}{k!\ell!}\sum_{\sigma\in
+S_{k+\ell}}(\text{sgn}\sigma)f(v_{\sigma(1)},...,v_{\sigma(k)})g(v_{\sigma(k+1)},...,v_{\sigma(k+\ell)})\]</span></p>
+<p>简单说明系数<span
+class="math inline">\(1/k!\ell!\)</span>的作用，对于每一个重排序<span
+class="math inline">\(\sigma\)</span>，我们保持<span
+class="math inline">\(g\)</span>中的系数不变，用<span
+class="math inline">\(\tau\)</span>打乱<span
+class="math inline">\(f\)</span>中的参数，由于有<span
+class="math inline">\(\text{sgn}\sigma\)</span>的存在，乱序的值和原值相等。
+<span class="math display">\[(\text{sgn}\sigma\tau)f(v_{\sigma\tau(1)},...,v_{\sigma\tau(k)})=(\text{sgn}\sigma\tau)(\text{sgn}\tau)f(v{\sigma(1)},...,v_{\sigma(k)})=(\text{sgn}\sigma)f(v{\sigma(1)},...,v_{\sigma(k)})\]</span>
+而这样的重复项对于每个g的排序都有<span
+class="math inline">\(k!\)</span>个，因此需要除以<span
+class="math inline">\(k!\)</span>，<span
+class="math inline">\(\ell!\)</span>同理，因此我们可以用生序表示，即<span
+class="math inline">\(\sigma(1)&lt;\cdots&lt;\sigma(k),
+\sigma(k+1)&lt;\cdots&lt;\sigma(k+\ell)\)</span>，称<span
+class="math inline">\(\sigma\in S_{k+\ell}\)</span>为<span
+class="math inline">\((k,\ell)-\text{shuffle}\)</span>，则将<span
+class="math inline">\((k+\ell)!\)</span>项求和简化成<span
+class="math inline">\(C_{k+\ell}^k\)</span>项。 <span class="math display">\[(f\wedge
+g)(v_1,...,v_{k+\ell})=\sum_{k,\ell}-\text{shuffles
+}\sigma(\text{sgn}\sigma)f(v_{\sigma(1)},...,v_{\sigma(k)})g(v_{\sigma(k+1)},...,v_{\sigma(k+\ell)})\]</span></p>
+<p><strong>Anticommutativity</strong>: 楔积是不可交换的，且满足<span
+class="math inline">\(f\in A_k(V),g\in A_\ell(V)\)</span>，则有 <span class="math display">\[f\wedge g=(-1)^{k\ell}g\wedge f\]</span>
+构造<span class="math inline">\(\tau\)</span>使得<span
+class="math inline">\(\tau(1)=k+1,...,\tau(\ell)=k+\ell,\tau(\ell+1)=1,...,\tau(\ell+k)=k\)</span>，则有
+<span class="math display">\[\begin{aligned}
+    A(f\otimes g)(v_1,...,v_{k+\ell})&amp;=\sum_{\sigma\in
+S_{k+\ell}}(\text{sgn}\sigma)f(v_{\sigma(1)},...,v_{\sigma(k)})g(v_{\sigma(k+1)},...,v_{\sigma(k+\ell)})\\
+    &amp;=\sum_{\sigma\in
+S_{k+\ell}}(\text{sgn}\sigma)f(v_{\sigma\tau(\ell+1)},...,v_{\sigma\tau(\ell+k)})g(v_{\sigma\tau(1)},...,v_{\sigma\tau(\ell)})\\
+    &amp;=(\text{sgn}\tau)\sum_{\sigma\in
+S_{k+\ell}}(\text{sgn}\sigma\tau)g(v_{\sigma(k+1)},...,v_{\sigma(k+\ell)})f(v_{\sigma(1)},...,v_{\sigma(k)})\\
+    &amp;=(\text{sgn}\tau)A(g\otimes f)(v_1,...,v_{k+\ell})
+\end{aligned}\]</span> 两边除以<span
+class="math inline">\(k!\ell!\)</span>即得，此外当<span
+class="math inline">\(f\)</span>的度为奇数时，则有<span
+class="math inline">\(f\wedge f=0\)</span>。</p>
+<p><strong>Associativity</strong>:
+楔积是满足结合律的，即在实向量空间<span
+class="math inline">\(V\)</span>下的多线性可交换函数<span
+class="math inline">\(f,g,h\)</span>，其度分别为<span
+class="math inline">\(k,\ell,m\)</span>，则有 <span class="math display">\[(f\wedge g)\wedge h=f\wedge (g\wedge
+h)\]</span></p>
+<p>我们首先证明两个引理</p>
+<ul>
+<li><p><span class="math inline">\(A(A(f)\otimes g)=k!A(f\otimes
+g)\)</span></p></li>
+<li><p><span class="math inline">\(A(f\otimes A(g))=\ell!A(f\otimes
+g)\)</span></p></li>
+</ul>
+<p>由定义得 <span class="math display">\[A(A(f)\otimes
+g)=\sum_{\sigma\in
+S_{k+\ell}}(\text{sgn}\sigma)\sigma\left(\sum_{\tau\in
+S_k}(\text{sgn}\tau)(\tau f)\otimes g\right)\]</span> 可以将<span
+class="math inline">\(\tau\)</span>认为是固定第<span
+class="math inline">\(k+1,...,k+\ell\)</span>项的<span
+class="math inline">\(S_{k+\ell}\)</span>下的转置，从而有<span
+class="math inline">\((\tau f)\otimes g=\tau(f\otimes
+g)\)</span>，从而有 <span class="math display">\[A(A(f)\otimes
+g)=\sum_{\sigma\in S_{k+\ell}}\sum_{\tau\in
+S_k}(\text{sgn}\sigma)(\text{sgn}\tau)(\sigma\tau)(f\otimes g)\]</span>
+设<span class="math inline">\(\mu=\sigma\tau\in
+S_{k+\ell}\)</span>，在二次循环中，对于每一个<span
+class="math inline">\(\tau\)</span>，<span
+class="math inline">\(\sigma=\mu\tau^{-1}\)</span>必然出现在第一次循环中，因此复合的转置<span
+class="math inline">\(\mu\)</span>同样会出现一次，即重复了<span
+class="math inline">\(k!\)</span>次，有 <span class="math display">\[A(A(f)\otimes g)=k!\sum_{\mu\in
+S_{k+\ell}}(\text{sgn}\mu)\mu(f\otimes g)=k!A(f\otimes g)\]</span>
+另一式同理，则有 <span class="math display">\[\begin{aligned}
+    (f\wedge g)\wedge h&amp;=\frac{1}{(k+\ell)!m!}A((f\wedge g)\otimes
+h)\\
+    &amp;=\frac{1}{(k+\ell)!m!}\frac{1}{k!\ell!}A(A(f\otimes g)\otimes
+h)\\
+    &amp;=\frac{(k+\ell)!}{(k+\ell)!m!k!\ell!}A((f\otimes g)\otimes h)\\
+    &amp;=\frac{1}{k!\ell!m!}A((f\otimes g)\otimes h)\\
+    &amp;=\frac{1}{k!\ell!m!}A(f\otimes(g\otimes h))\\
+    &amp;=f\wedge(g\wedge h)
+\end{aligned}\]</span></p>
+<p>上式可以进一步推广为多个可交换的多元线性函数的楔积，对于<span
+class="math inline">\(f_i\in A_{d_i}(V)\)</span>，有 <span class="math display">\[f_1\wedge\cdots\wedge f_r=\frac{1}{d_1!\cdots
+d_r!}A(f_1\otimes\cdots\otimes f_r)\]</span></p>
+<p><strong>wedge product of 1-covectors</strong>: 如果<span
+class="math inline">\(\alpha^1,...,\alpha^k\)</span>是一元的线性函数，则有
+<span class="math display">\[\begin{aligned}
+    (\alpha^1\wedge\cdots\alpha^k)(v_1,...,v_k)&amp;=A(\alpha^1\otimes\cdots\otimes\alpha^k)(v_1,...,v_k)\\
+    &amp;=\sum_{\sigma\in
+S_k}(\text{sgn}\sigma)\alpha^1(v_{\sigma(1)})\cdots\alpha^k(v_{\sigma(k)})=\text{det}[\alpha^i(v_j)]
+\end{aligned}\]</span></p>
+<p><strong>graded</strong>: 一个在域<span
+class="math inline">\(K\)</span>上的代数<span
+class="math inline">\(A\)</span>被称为分级的如果满足<span
+class="math inline">\(A=\bigotimes_{k=0}^\infty
+A^k\)</span>，使得乘法映射将<span class="math inline">\(A^k\times
+A^\ell\)</span>映射到<span
+class="math inline">\(A^{k+\ell}\)</span>，<span
+class="math inline">\(A=\bigotimes_{k=0}^\infty
+A^k\)</span>表示每一个非零元素可以唯一地表示成有限和 <span class="math display">\[a=a_{i_1}+\cdots+a_{i_m}\]</span> 其中<span
+class="math inline">\(a_{i_j}\neq0\in
+A^{i_j}\)</span>，一个分级的代数<span
+class="math inline">\(A=\bigotimes_{k=0}^\infty
+A^k\)</span>被称为不可交换的(anticommutative)，或者分级不可交换(graded
+commutative)如果对于任意<span class="math inline">\(a\in A^k,b\in
+A^\ell\)</span>有 <span class="math display">\[ab=(-1)^{k\ell}ba\]</span>
+对于有限维的向量空间<span class="math inline">\(V\)</span>，有 <span class="math display">\[A_*(V)=\bigotimes_{k=0}^\infty
+A_k(V)=\bigotimes_{k=0}^n A_k(V)\]</span>
+显然，楔积可以作为multicovectors的乘法，因此<span
+class="math inline">\(A_*(V)\)</span>变为不可交换的分级代数，并称为外部代数(exterior
+algebra)或者Grassmann algebra。</p>
+<h3 id="k-covectos-basis">k-Covectos basis</h3>
+<p>此处我们简单总结。</p>
+<ul>
+<li><p>实向量空间<span
+class="math inline">\(V\)</span>是一个封闭的空间，满足元素加法和标量乘法属于自身；</p></li>
+<li><p>在此基础上我们定义了多元线性函数<span
+class="math inline">\(f\)</span>满足对于<span
+class="math inline">\(V\)</span>中的任意元素，在自变量处的线性组合等于函数作用后的值的线性组合；</p></li>
+<li><p>对于那些将向量空间<span
+class="math inline">\(V\)</span>映射到实数空间<span
+class="math inline">\(\mathbb{R}\)</span>的线性函数<span
+class="math inline">\(f:V\rightarrow\mathbb{R}\)</span>，我们记其所组成的集合<span
+class="math inline">\(\text{Hom}(V,\mathbb{R})\)</span>为向量空间的对偶空间，设<span
+class="math inline">\(e_1,...,e_n\)</span>为一组基，则对偶空间的基为<span
+class="math inline">\(\alpha^1,...,\alpha^n\)</span>。</p></li>
+<li><p>通过多元函数的乘法可以定义更多元函数<span
+class="math inline">\(A^k\times A^\ell\rightarrow
+A^{k+\ell}\)</span>，将这些函数综合的集合表示为<span
+class="math inline">\(A=\bigotimes_{k=0}^\infty
+A^k\)</span>，其中任意一个非零元素可以唯一拆解为不同维度函数的和。</p></li>
+</ul>
+<p><strong>multi-index</strong>: 多索引的表示<span
+class="math inline">\(I=(i_1,...,i_k)\)</span>，且写<span
+class="math inline">\(e^I=(e_{i_1},...,e_{i_k}),\alpha^I=\alpha^{i_1}\wedge\cdots\wedge\alpha^{i_k}\)</span>，显然令多元索引<span
+class="math inline">\(I,J\)</span>都是生序排列，则有<span
+class="math inline">\(\alpha^I(e_J)=\text{det}[\alpha^i(e_j)]_{i\in
+I,j\in J}=\delta_J^I\)</span>，由于<span
+class="math inline">\(\alpha^i\)</span>都是一元函数，则是可交换线性函数，并且楔积的结果为可交换线性函数。</p>
+<p><strong>basis of <span
+class="math inline">\(A_k(V)\)</span></strong>: 所有可交换线性函数<span
+class="math inline">\(\alpha^I\)</span>组成了<span
+class="math inline">\(A_k(V)\)</span>的一组基，其中<span
+class="math inline">\(I\)</span>是生序的。对于相互独立性设<span
+class="math inline">\(\sum c_I\alpha^I=0\)</span>，分别作用<span
+class="math inline">\(e_J\)</span>，则有<span
+class="math inline">\(c_J=0\)</span>即所有系数均为0，对于任意函数<span
+class="math inline">\(f\)</span>，设<span class="math inline">\(g=\sum
+f(e_I)\alpha^I\)</span>，对于任意基<span
+class="math inline">\(e_J\)</span>，有 <span class="math display">\[g(e_J)=\sum f(e_I)\alpha^I(e_J)=\sum
+f(e_I)\delta_J^I=f(e_J)\]</span> 这说明对于任意元素<span
+class="math inline">\(v\)</span>，<span
+class="math inline">\(f(v)=g(v)\)</span>，则说明两个函数相等，即<span
+class="math inline">\(f=\sum f(e_I)\alpha^I\)</span>，进一步说明<span
+class="math inline">\(A_k(V)\)</span>的空间维度是<span
+class="math inline">\(C_n^k\)</span>，若<span
+class="math inline">\(k&gt;\text{dim}(V)\)</span>，则<span
+class="math inline">\(A_k(V)=0\)</span>(由于在<span
+class="math inline">\(\alpha^{i_1}\wedge\cdots\wedge\alpha^{i_k}\)</span>中存在两个相同的<span
+class="math inline">\(i\)</span>，由于<span
+class="math inline">\(\alpha^i\)</span>是一元函数，因此<span
+class="math inline">\(\alpha^i\wedge\alpha^i=0\)</span>)。</p>
+<p><span class="math display">\[\begin{aligned}
+    &amp; d = \text{Cross}(v_1-v_0, v_2-v_0)=(x, y, z)\\
+    &amp; N = d/|d| = \left(\frac{x}{\sqrt{x^2+y^2+z^2}},
+\frac{y}{\sqrt{x^2+y^2+z^2}}, \frac{z}{\sqrt{x^2+y^2+z^2}}\right),
+N_{\text{gt}} = (0, 0, 1) \\
+    &amp; L = |N-N_{\text{gt}}|=\frac{x}{\sqrt{x^2+y^2+z^2}} +
+\frac{y}{\sqrt{x^2+y^2+z^2}} - \frac{z}{\sqrt{x^2+y^2+z^2}} + 1 \\
+    &amp; \frac{\partial L}{\partial x} =
+\frac{y^2-xy+z^2+xz}{(x^2+y^2+z^2)^{3/2}} \sim
+\frac{1}{\sqrt{x^2+y^2+z^2}} \\ \\
+    &amp; u_e = \frac{x_i\cdot s(x_j)\alpha_j - x_j\cdot
+s(x_i)\alpha_i}{s(x_j)\alpha_j-s(x_i)\alpha_i} = \frac{x_i\cdot s(x_j) -
+x_j\cdot s(x_i)}{s(x_j)-s(x_i)} \\ \\
+    &amp; \frac{\partial u_e}{\partial
+s_j}=\frac{s_i(x_j-x_i)}{(s_j-s_i)^2}\sim \frac{1}{|s_j-s_i|}
+\end{aligned}\]</span></p>
+<h2 id="references" lang="en">References</h2>
+<div id="refs" lang="en" class="references csl-bib-body hanging-indent"
+data-entry-spacing="0" role="list">
+<div id="ref-tu2011manifolds" class="csl-entry" role="listitem">
+Tu, Loring W. 2011. <span>“Manifolds.”</span> In <em>An Introduction to
+Manifolds</em>, 47–83. Springer.
+</div>
+</div>

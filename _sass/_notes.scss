@@ -1,0 +1,333 @@
+.notes-index, .note-reader {
+  --notes-ink: #17263a;
+  --notes-muted: #526478;
+  --notes-accent: #176975;
+  --notes-line: #dbe5ec;
+  --notes-surface: #f5f8fa;
+  color: var(--notes-ink);
+}
+
+.notes-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1rem 0 1.5rem;
+
+  .notes-topic {
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    border-top: 1px solid var(--notes-line);
+    padding-top: .85rem;
+
+    &:first-child {
+      display: block;
+      grid-column: 1 / -1;
+      border: 0;
+      padding-top: 0;
+    }
+
+    h2 {
+      margin: 0 0 .3rem;
+      font-size: 1.05rem;
+      scroll-margin-top: 5rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--notes-muted);
+      font-size: .85rem;
+    }
+  }
+
+  .notes-index-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li {
+      border-top: 1px solid var(--notes-line);
+    }
+  }
+
+  a.notes-index-link {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1rem 0;
+    align-items: center;
+    color: var(--notes-accent);
+    text-decoration: none;
+
+    &:hover strong, &:focus-visible strong {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+
+  .notes-index-description {
+    display: block;
+    margin-top: .2rem;
+    color: var(--notes-muted);
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  .notes-index-arrow {
+    flex-shrink: 0;
+    font-size: 1.3rem;
+  }
+}
+
+#main.note-main {
+  max-width: 1160px;
+  margin-top: 0;
+
+  .page {
+    float: none;
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.note-reader {
+  padding: clamp(1.4rem, 4vw, 3.5rem) 0 2rem;
+
+  a {
+    color: var(--notes-accent);
+    text-underline-offset: .18em;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  .note-header {
+    position: relative;
+    padding: 0 0 1.8rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--notes-line);
+
+    .note-art {
+      display: none;
+    }
+
+    @media (min-width: 760px) {
+      padding-right: 28%;
+      .note-art {
+        display: block;
+        position: absolute;
+        right: 0;
+        top: calc(50% - .9rem);
+        transform: translateY(-50%);
+        width: 25%;
+        height: auto;
+      }
+    }
+
+    h1 {
+      text-wrap: balance;
+      margin: .65rem 0 .5rem;
+      padding: 0;
+      border: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    p {
+      max-width: 68ch;
+      text-wrap: pretty;
+      margin: 0;
+      color: var(--notes-muted);
+      font-size: .98rem;
+      line-height: 1.55;
+    }
+  }
+
+  .note-breadcrumb {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    color: var(--notes-muted);
+    font-size: .88rem;
+    font-weight: 600;
+
+    a:not(:hover) {
+      text-decoration: none;
+    }
+  }
+
+  .note-columns {
+    display: grid;
+    gap: 1.6rem;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-toc {
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+      color: var(--notes-muted);
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    details > ul {
+      margin-top: .65rem;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul ul {
+      margin: .1rem 0 .35rem .4rem;
+      padding-left: .65rem;
+      border-left: 1px solid var(--notes-line);
+    }
+
+    a {
+      display: block;
+      color: var(--notes-muted);
+      padding: .3rem .65rem;
+      border-left: 2px solid transparent;
+      font-size: .88rem;
+      line-height: 1.45;
+
+      &[aria-current] {
+        border-color: var(--notes-accent);
+        color: var(--notes-accent);
+        background: #edf6f6;
+        font-weight: 600;
+      }
+
+      &:not(:hover):not(:focus-visible) {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .note-prose {
+    min-width: 0;
+    max-width: 49rem;
+    font-size: 16px;
+    line-height: 1.88;
+
+    > p:first-child {
+      color: var(--notes-muted);
+      font-size: .94em;
+    }
+
+    > p:first-child + h2 {
+      margin-top: 1.1em;
+    }
+
+    span:target + .math.display {
+      background: #edf6f6;
+    }
+
+    p, ul, ol {
+      margin-bottom: 1.15em;
+    }
+
+    h2 {
+      margin: 1.9em 0 .65em;
+      font-size: 1.48em;
+      letter-spacing: -.02em;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 1.5em 0 .55em;
+      font-size: 1.13em;
+      line-height: 1.4;
+    }
+
+    .math.display {
+      display: block;
+      overflow-x: auto;
+      padding: 0 .25rem;
+      margin: .2em 0;
+    }
+
+    figure {
+      display: block;
+      margin: 1.5rem 0;
+    }
+
+    figure img {
+      display: block;
+      margin: auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: .3rem;
+    }
+
+    figcaption, .references {
+      color: var(--notes-muted);
+      font-size: .86em;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .csl-entry + .csl-entry {
+      margin-top: .75em;
+    }
+  }
+
+  .note-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--notes-line);
+    font-size: .85rem;
+  }
+
+  @media (max-width: 899px) {
+    .note-header {
+      padding-bottom: 1.2rem;
+      margin-bottom: 0;
+    }
+
+    .note-toc {
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--notes-line);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .note-prose .math.inline {
+      display: inline-block;
+      max-width: 100%;
+      overflow-x: auto;
+      vertical-align: middle;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .note-columns {
+      grid-template-columns: minmax(210px, 1fr) minmax(0, 3.2fr);
+      gap: clamp(1.7rem, 4vw, 3rem);
+    }
+
+    .note-toc {
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 6.5rem);
+      overflow-y: auto;
+    }
+  }
+}

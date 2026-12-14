@@ -133,9 +133,34 @@ Threestudio Team
 
 # 📖 Notes
 
-[Stochastic Differential Equations and Diffusion Models](../notes/Stochastic_Differential_Equations.pdf)
-
-[Differential Manifolds[Up to Chapter1.2]](../notes/Differential_Manifold.pdf)
+<div class="notes-index">
+  {% assign topics = "Math,Agent,RL" | split: "," %}
+  {% assign note_pages = site.pages | where: "layout", "note" %}
+  {% for topic in topics %}
+  {% assign topic_id = topic | slugify | prepend: "notes-" %}
+  {% assign topic_notes = note_pages | where: "topic", topic | sort: "title" %}
+  <section class="notes-topic" aria-labelledby="{{ topic_id }}">
+    <h2 id="{{ topic_id }}">{{ topic }}</h2>
+    {% if topic_notes.size > 0 %}
+    <ul class="notes-index-list">
+      {% for note in topic_notes %}
+      <li>
+        <a class="notes-index-link" href="{{ note.url | relative_url }}" target="_self">
+          <span>
+            <strong>{{ note.title | escape }}</strong>
+            <span class="notes-index-description">{{ note.description | escape }}</span>
+          </span>
+          <span class="notes-index-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No notes yet</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
 
 <hr />
 

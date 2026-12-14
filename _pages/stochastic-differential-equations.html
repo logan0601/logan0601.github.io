@@ -1,0 +1,351 @@
+---
+layout: note
+title: "Stochastic Differential Equations and Diffusion Models"
+permalink: /notes/math/stochastic-differential-equations/
+author_profile: false
+topic: Math
+illustration: /images/note-diffusion.svg
+description: "From Markov processes and the Kolmogorov equations to time reversal and diffusion models."
+sections:
+  - id: discrete-time-markov-processes
+    title: "Discrete-Time Markov Processes"
+  - id: continuous-time-markov-processes
+    title: "Continuous-Time Markov Processes"
+  - id: the-kolmogorov-equation
+    title: "The Kolmogorov Equation"
+    children:
+      - id: the-forward-kolmogorov-equation
+        title: "The Forward Kolmogorov Equation"
+      - id: the-backward-kolmogorov-equation
+        title: "The Backward Kolmogorov Equation"
+  - id: reversing-time
+    title: "Reversing Time"
+  - id: diffusion-models
+    title: "Diffusion Models"
+---
+
+<p>该文章是看 Stochastic Differential Equations and Diffusion
+Models <span class="citation" data-cites="Dabral2021sde">(Dabral
+2021)</span> 的学习笔记。</p>
+<h2 id="discrete-time-markov-processes">Discrete-Time Markov
+Processes</h2>
+<p>离散马尔可夫过程由一系列的随机变量定义，每个随机变量的分布只依赖于上一时刻的随机变量的分布，因而给定当前状态下，过去和未来是相互独立。
+<span class="math display">\[X_0,X_1,..., X_{i-1}\perp
+X_{i+1},X_{i+2},...|X_i\]</span></p>
+<p>这些随机变量的联合分布可以拆解为初始状态的分布和每一时刻的转移分布的乘积。
+<span class="math display">\[P(X_0=x_0, X_1=x_1,
+X_2=x_2,...)=P(X_0=x_0)\prod_{t\in\{1,2,...\}}P(X_t=x_t|X_{t-1}=x_{t-1})\]</span></p>
+<p>我们着重关注任意时刻的条件分布(条件概率质量)及边缘分布(概率质量)，在离散马尔可夫过程的范畴中如下。
+<span class="math display">\[\begin{aligned}
+    P(X_t=x_t|X_s=x_s)&amp;=\sum_kP(X_t=x_t|X_m=k)P(X_m=k|X_s=x_s),
+t\leq m\leq s\\
+    P(X_t=x_t)&amp;=\sum_kP(X_t=x_t|X_m=k)P(X_m=k)
+\end{aligned}\]</span></p>
+<p>需要注意的是<span
+class="math inline">\(X_0,X_1,...,X_T\)</span>是马尔可夫过程，其反向过程<span
+class="math inline">\(X_T,
+X_{T-1},...,X_0\)</span>同样是马尔可夫过程。</p>
+<h2 id="continuous-time-markov-processes">Continuous-Time Markov
+Processes</h2>
+<p>让离散马尔可夫过程中相邻的状态的时间间隔趋于0，离散马尔可夫过程变换成连续状态的马尔可夫过程，我们同样可以定义转移分布(条件概率质量)和边缘分布(概率质量)。
+<span class="math display">\[\begin{aligned}
+    p(x;t|y;s)&amp;=\int_{-\infty}^{\infty}p(x;t|k;m)p(k;m|y;s)dk\\
+    p(x;t)&amp;=\int_{-\infty}^{\infty}p(x;t|k;m)p(k;m)dk
+\end{aligned}\]</span></p>
+<h2 id="the-kolmogorov-equation">The Kolmogorov Equation</h2>
+<h3 id="the-forward-kolmogorov-equation">The Forward Kolmogorov
+Equation</h3>
+<p>我们考虑条件概率质量函数在时间上推进了非常小的间隔<span
+class="math inline">\(dt\)</span>，可得条件概率质量函数如下。 <span id="forward_tiny_interval"></span><span class="math display">\[p(x;t+dt|y;s)=\int_{-\infty}^{\infty}p(x;t+dt|m;t)p(m;t|y;s)dm\tag{1}\]</span>
+不妨简记推进<span class="math inline">\(dt\)</span>时间的条件概率为
+<span class="math display">\[\phi_t(\Delta;z)=p(z+\Delta;t+dt|z;t)\]</span>
+则可得<span class="math inline">\(m=x-\Delta\)</span>，带入 Eq. <a
+href="#forward_tiny_interval" data-reference-type="ref"
+data-reference="forward_tiny_interval">(1)</a>
+式可得 <span id="forward_tiny_interval_2"></span><span class="math display">\[p(x;t+dt|y;s)=\int_{-\infty}^{\infty}\phi_t(\Delta;x-\Delta)p(x-\Delta;t|y;s)d\Delta\tag{2}\]</span>
+我们对 Eq. <a href="#forward_tiny_interval_2" data-reference-type="ref"
+data-reference="forward_tiny_interval_2">(2)</a>
+积分内做泰勒展开可得 <span class="math display">\[\begin{aligned}
+    p(x;t+dt|y;s)&amp;=\int_{-\infty}^{\infty}\phi_t(\Delta;x)p(x;t|y;s)d\Delta\\
+    &amp;-\int_{-\infty}^{\infty}\Delta\frac{\partial}{\partial
+x}\phi_t(\Delta;x)p(x;t|y;s)d\Delta\\
+    &amp;+\int_{-\infty}^{\infty}\frac{\Delta^2}{2}\frac{\partial^2}{\partial
+x^2}\phi_t(\Delta;x)p(x;t|y;s)d\Delta + \cdots
+\end{aligned}\]</span> 注意<span
+class="math inline">\(\phi_t\)</span>对于<span
+class="math inline">\(\Delta\)</span>积分为1，截断到展开的二次项可得
+<span id="forward_tiny_interval_3"></span><span class="math display">\[\begin{aligned}
+    p(x;t+dt|y;s)-p(x;t|y;s)&amp;=-\frac{\partial}{\partial
+x}(\mathbb{E}_{\Delta\sim\phi_t(;x)}[\Delta]p(x;t|y;s))\\
+    &amp;+\frac{1}{2}\frac{\partial^2}{\partial
+x^2}(\mathbb{E}_{\Delta\sim\phi_t(;x)}[\Delta^2]p(x;t|y;s))
+\end{aligned}\tag{3}\]</span> 我们设定展开的前两项都是<span
+class="math inline">\(dt\)</span>阶矩，则有 <span class="math display">\[\begin{aligned}
+    \mathbb{E}_{\Delta\sim\phi_t(;x)}[\Delta]&amp;:=f(x,t)dt\\
+    \mathbb{E}_{\Delta\sim\phi_t(;x)}[\Delta^2]&amp;:=g^2(x,t)dt
+\end{aligned}\]</span> 将 Eq. <a href="#forward_tiny_interval_3"
+data-reference-type="ref"
+data-reference="forward_tiny_interval_3">(3)</a>
+两边除以<span class="math inline">\(dt\)</span> 即得 Kolmogorov Forward
+Equation，也被称为 Fokker-Planck Equation。 <span id="kolmogorov_forward"></span><span class="math display">\[\frac{\partial}{\partial
+t}p(x;t|y;s)=-\frac{\partial}{\partial
+x}(f(x,t)p(x;t|y;s))+\frac{1}{2}\frac{\partial^2}{\partial
+x^2}(g^2(x,t)p(x;t|y;s))\tag{4}\]</span>
+以相同的方式，可以得到边缘分布的 Kolmogorov Forward Equation 形式。
+<span id="kolmogorov_forward_marginal"></span><span class="math display">\[\frac{\partial}{\partial
+t}p(x;t)=-\frac{\partial}{\partial
+x}(f(x,t)p(x;t))+\frac{1}{2}\frac{\partial^2}{\partial
+x^2}(g^2(x,t)p(x;t))\tag{5}\]</span></p>
+<p><strong>截断的原因</strong>：假定在概率分布变化较为平滑，则<span
+class="math inline">\(\phi_t\)</span>集中在非常小的区域，则有 <span
+class="math inline">\(\mathbb{E}[\Delta^3]\ll
+O(\mathbb{E}[\Delta])=O(dt)\)</span>，<span
+class="math inline">\(\mathbb{E}[\Delta^4]\ll
+O(\mathbb{E}[\Delta^2])=O(dt)\)</span>，因此只考虑 <span
+class="math inline">\(dt\)</span> 阶矩时可以忽略后续展开项。</p>
+<p><strong>伊藤过程</strong>：<span
+class="math inline">\(\phi_t\)</span> 表示在 <span
+class="math inline">\(dt\)</span> 时间内随机变量的变化量的分布，即 <span class="math display">\[\begin{aligned}
+    dX&amp;\sim\phi_t(;X)\\
+    \mathbb{E}[dX]&amp;=f(X,t)dt\\
+    \text{Var}(dX)&amp;=g^2(X,t)dt-O(dt^2)\approx g^2(X,t)dt
+\end{aligned}\]</span> 其中 <span class="math inline">\(f\)</span>
+称为扩散过程的 drift coefficient，<span class="math inline">\(g\)</span>
+称为扩散过程的 diffusion coefficient，且该过程重参数化如下，其中 <span
+class="math inline">\(dw\)</span> 服从均值为0，方差为 <span
+class="math inline">\(dt\)</span> 的正态分布。 <span class="math display">\[dX=f(X,t)dt+g(X,t)dw\]</span></p>
+<p><strong>数值求解</strong>：将时间序列离散化，并通过欧拉法做数值积分。假设我们已知
+<span class="math inline">\(t=0\)</span> 时刻的值 <span
+class="math inline">\(X_0\)</span>，需要计算 <span
+class="math inline">\(t=1\)</span> 时刻的值，将时间等分为 <span
+class="math inline">\(N\)</span> 份，则有 <span id="ito_numerical"></span><span class="math display">\[\begin{aligned}
+    \int_{X_0}^{X_1}dX&amp;\approx\sum_{i=1}^Nf_i\int_{\frac{i-1}{N}}^{\frac{i}{N}}dt+\sum_{i=1}^Ng_i\int_{\frac{i-1}{N}}^{\frac{i}{N}}dw\\
+    &amp;=\sum_{i=1}^N\frac{f_i}{N}+\sum_{i=1}^Ng_i\int_{\frac{i-1}{N}}^{\frac{i}{N}}dw
+\end{aligned}\tag{6}\]</span> 注意到第二项的各个积分相互独立，由于 <span
+class="math inline">\(dw\)</span>
+之间相互独立，因此以下我们只考虑第一项，第一个积分项进一步划分成 <span
+class="math inline">\(\delta t\)</span> 的间隔有 <span class="math display">\[\int_0^\frac{1}{N}dw=\lim_{\Delta t\rightarrow
+0}\sum_{j=1}^\frac{1}{N\Delta t}\Delta w_j\]</span> 且这些 <span
+class="math inline">\(\Delta w_j\)</span>
+之间相互独立，都服从均值为0，方差为 <span class="math inline">\(\Delta
+t\)</span>，根据中心极限定理，我们知道这些随机变量的和服从正态分布，且均值为随机变量的均值的和，方差为随机变量的方差的和，即有
+<span class="math display">\[\int_0^\frac{1}{N}dw\sim\mathcal{N}(0,\frac{1}{N})\]</span>
+因此认为每个积分项为该分布的一个采样，带入 Eq. <a href="#ito_numerical"
+data-reference-type="ref"
+data-reference="ito_numerical">(6)</a> 得 <span class="math display">\[\int_{X_0}^{X_1}dX\approx\sum_{i=1}^N\frac{f_i}{N}+\sum_{i=1}^Ng_i\Delta
+w_i\]</span></p>
+<h3 id="the-backward-kolmogorov-equation">The Backward Kolmogorov
+Equation</h3>
+<p>我们考虑时间向前推进 <span
+class="math inline">\(ds\)</span>，通过类似的泰勒展开和截断过程有 <span class="math display">\[\begin{aligned}
+    p(x;t|y;s-ds)&amp;=\int_{-\infty}^{\infty}\phi_{s-ds}(\Delta;y)p(x;t|y+\Delta;s)d\Delta\\
+    &amp;=\int_{-\infty}^{\infty}\phi_{s-ds}(\Delta;y)p(x;t|y;s)d\Delta\\
+    &amp;+\int_{-\infty}^{\infty}\phi_{s-ds}(\Delta;y)\Delta\frac{\partial}{\partial
+y}p(x;t|y;s)d\Delta\\
+    &amp;+\int_{-\infty}^{\infty}\phi_{s-ds}(\Delta;y)\frac{\Delta^2}{2}\frac{\partial^2}{\partial
+y^2}p(x;t|y;s)d\Delta+\cdots
+\end{aligned}\]</span> 令 <span class="math inline">\(ds\)</span>
+趋于零，则可得 Kolmogorov Backward Equation。 <span id="kolmogorov_backward"></span><span class="math display">\[-\frac{\partial}{\partial
+s}p(x;t|y;s)=f(y,s)\frac{\partial}{\partial
+y}p(x;t|y;s)+\frac{g^2(y;s)}{2}\frac{\partial^2}{\partial
+y^2}p(x;t|y;s)\tag{7}\]</span></p>
+<h2 id="reversing-time">Reversing Time</h2>
+<p>给定初始分布 <span class="math inline">\(p(x;0)\)</span> 和 drift 及
+diffusion coefficients <span class="math inline">\(f\)</span> 和 <span
+class="math inline">\(g\)</span>，我们可以描述分布随着时间的变化轨迹，假设在
+<span class="math inline">\(T\)</span> 时刻，边缘分布为 <span
+class="math inline">\(p(x;T)\)</span>，我们是否能够描述分布 <span
+class="math inline">\(q\)</span>，使得 <span
+class="math inline">\(q(x;0):=p(x;T)\)</span>，且轨迹和 <span
+class="math inline">\(p\)</span> 相同，但时间是逆流的。考虑伊藤积分形式
+<span id="ito"></span><span class="math display">\[dX=f(X,t)dt+g(X,t)dw\tag{8}\]</span>
+即在给定当前时刻的状态 <span class="math inline">\(X\)</span>
+时，经过很短的时间间隔 <span
+class="math inline">\(dt\)</span>，状态的变化量为 <span
+class="math inline">\(dX\)</span>，且其中分布项 <span
+class="math inline">\(dw\)</span> 只依赖于当前状态，但当反向从 <span
+class="math inline">\(t\)</span> 时刻经过短时间 <span
+class="math inline">\(-dt\)</span> 时，该 <span
+class="math inline">\(dw\)</span> 不依赖于 <span
+class="math inline">\(X\)</span>，而是依赖于 <span
+class="math inline">\(X_s, s&lt;t\)</span>，即对于轨迹 <span
+class="math inline">\(q\)</span>
+而言，当前时刻的变化量依赖于其未来的状态，因此不能直接对 Eq. <a
+href="#ito" data-reference-type="ref" data-reference="ito">(8)</a>
+直接取负号。</p>
+<p>考虑联合分布 <span
+class="math inline">\(p(x;t,y;s)\)</span>，我们关注在反向过程的条件分布
+<span class="math inline">\(p(y;s|x;t), s\leq t\)</span>，有 <span class="math display">\[\begin{aligned}
+    p(x;t,y;s)&amp;=p(y;s)p(x;t|y;s)\\
+    \Rightarrow p(x;t,y;s)&amp;=p(y;s)\frac{\partial}{\partial
+s}p(x;t|y;s)+p(x;t|y;s)\frac{\partial}{\partial s}p(y;s)\\
+    &amp;=-p(y;s)\left[f(y;s)\frac{\partial}{\partial
+y}\frac{p(x;t,y;s)}{p(y;s)}+\frac{g^2(y;s)}{2}\frac{\partial^2}{\partial
+y^2}\frac{p(x;t,y;s)}{p(y;s)}\right]\\
+    &amp;+\frac{p(x;t,y;s)}{p(y;s)}\left[-\frac{\partial}{\partial
+y}f(y;s)p(y;s)+\frac{1}{2}\frac{\partial^2}{\partial
+y^2}g^2(y;s)p(y;s)\right]
+\end{aligned}\]</span> 最后等式分别带入Kolmogorov Backward Equation <a
+href="#kolmogorov_backward" data-reference-type="ref"
+data-reference="kolmogorov_backward">(7)</a>和Kolmogorov
+Forward Equation的边缘分布 <a href="#kolmogorov_forward_marginal"
+data-reference-type="ref"
+data-reference="kolmogorov_forward_marginal">(5)</a>。两边除以
+<span class="math inline">\(p(x;t)\)</span> 得 <span class="math display">\[\begin{aligned}
+    \frac{\partial}{\partial
+s}p(y;s|x;t)&amp;=-p(y;s)\left[f(y;s)\frac{\partial}{\partial
+y}\frac{p(y;s|x;t)}{p(y;s)}+\frac{g^2(y;s)}{2}\frac{\partial^2}{\partial
+y^2}\frac{p(y;s|x;t)}{p(y;s)}\right]\\
+    &amp;+\frac{p(y;s|x;t)}{p(y;s)}\left[-\frac{\partial}{\partial
+y}f(y;s)p(y;s)+\frac{1}{2}\frac{\partial^2}{\partial
+y^2}g^2(y;s)p(y;s)\right]
+\end{aligned}\]</span> 以下我们简化记 <span
+class="math inline">\(f_y\)</span> 表示 <span
+class="math inline">\(\frac{\partial f}{\partial y}\)</span>，<span
+class="math inline">\(q\)</span>和<span
+class="math inline">\(p\)</span>表示<span
+class="math inline">\(p(y;s|x;t)\)</span>和<span
+class="math inline">\(p(y;s)\)</span>，则上式简化如下 <span class="math display">\[q_s=-pf(\frac{q}{p})_y-\frac{pg^2}{2}\left(\frac{q}{p}\right)_{yy}-\frac{q}{p}(fp)_y+\frac{q}{2p}(g^2p)_{yy}\]</span>
+将第一项和第三项结合，并加和减去 <span
+class="math inline">\(\frac{(pg^2)_y}{2}(\frac{q}{p})_y\)</span>
+结合第二项和第四项得 <span class="math display">\[q_s=-(fq)_y-\left(\frac{pg^2}{2}\left(\frac{q}{p}\right)_y\right)_y+\left(\frac{q}{2p}(g^2p)_y\right)_y\]</span>
+最后加和减去第三项，综合得到 <span class="math display">\[q_s=-\left(\left(f-\frac{1}{p}(g^2p)_y\right)q\right)_y-\frac{(g^2q)_{yy}}{2}\]</span>
+将该式子和 Eq. <a href="#kolmogorov_forward" data-reference-type="ref"
+data-reference="kolmogorov_forward">(4)</a>
+对比，就可得 drift 和 diffusion coefficient项，逆时间的伊藤积分表示为
+<span class="math display">\[dX=\left(f(X,t)-\frac{1}{p(X,t)}\frac{\partial}{\partial
+X}g^2(X,t)p(X,t)\right)dt+g(X,t)d\tilde{w}\]</span> 此处的由于时间是从
+<span class="math inline">\(T\)</span> 逆流到 <span
+class="math inline">\(0\)</span>，则 <span
+class="math inline">\(dt\)</span> 是负的，<span
+class="math inline">\(d\tilde{w}\)</span> 服从均值为0，方差为 <span
+class="math inline">\(-dt\)</span> 的高斯分布。</p>
+<h2 id="diffusion-models">Diffusion Models</h2>
+<p>Score-Based Generative Modeling Using Stochastic Differential
+Equation <span class="citation" data-cites="Song2021sde">(Song et al.
+2020)</span>采用如下SDE作为统一的框架描述Diffusion Model，
+Score-based <span class="citation"
+data-cites="Song2021sde Song2019ncsn">(Song et al. 2020; Song and Ermon
+2019)</span>的模型和Diffusion-based <span class="citation"
+data-cites="Sohl2015dpm Ho2020ddpm">(Sohl-Dickstein et al. 2015; Ho,
+Jain, and Abbeel
+2020)</span>的模型采用不同的drift和diffusion系数，其中将diffusion项简化成只和时间相关。
+<span id="dpm_forward"></span><span class="math display">\[dX=f(X,t)dt+g(t)dw\tag{9}\]</span>
+其逆向过程伊藤积分如下 <span id="dpm_backward"></span><span class="math display">\[\begin{aligned}
+    dX&amp;=(f(X,t)-\frac{g^2(t)}{p(X,t)}\nabla_Xp(X,t))dt+g(t)dw\\
+    &amp;=(f(X,t)-g^2(t)\nabla_X\log
+p(X,t))dt+g(t)dw
+\end{aligned}\tag{10}\]</span> 注意 Eq. <a href="#dpm_forward"
+data-reference-type="ref" data-reference="dpm_forward">(9)</a>
+和 Eq. <a href="#dpm_backward" data-reference-type="ref"
+data-reference="dpm_backward">(10)</a> 的 <span
+class="math inline">\(dw\)</span> 不相同。</p>
+<p><span class="citation" data-cites="Song2021sde">(Song et al.
+2020)</span> 指出如果 <span class="math inline">\(f(X,t)\)</span>
+是affine形式即 <span
+class="math inline">\(f(X,t)=f(t)X\)</span>，则这个过程始终是高斯分布，对于更泛化的SDE的讨论可以参考 <span
+class="citation" data-cites="Song2021sde Karras2022edm">(Song et al.
+2020; Karras et al. 2022)</span>。</p>
+<p><strong>Variance Exploding(VE) <span class="citation"
+data-cites="Song2019ncsn">(Song and Ermon 2019)</span></strong>
+的前向过程为 <span class="math display">\[dX=\sqrt{\frac{d[\sigma^2(t)]}{dt}}dw\]</span>
+对应的条件概率分布为 <span class="math display">\[p(x_t|x_0)=\mathcal{N}(x_t|x_0,[\sigma_t^2-\sigma_0^2]I)\]</span></p>
+<p><strong>Variance Preserving(VP) <span class="citation"
+data-cites="Ho2020ddpm">(Ho, Jain, and Abbeel 2020)</span></strong>
+的前向过程为 <span class="math display">\[dX=-\frac{1}{2}\beta(t)Xdt+\sqrt{\beta(t)}dw\]</span>
+对应的条件概率分布为 <span class="math display">\[p(x_t|x_0)=\mathcal{N}(x_t|x_0e^{-\frac{1}{2}\int_0^t\beta(s)ds},[1-e^{-\int_0^t\beta(s)ds}]I)\]</span></p>
+<p><strong>General Form <span class="citation"
+data-cites="Karras2022edm">(Karras et al. 2022)</span></strong> EDM
+得出在affine的形式下，即前向过程为 <span class="math display">\[dX=f(t)Xdt+g(t)dw\]</span>
+其逆向过程对应的概率流ODE为 <span class="math display">\[dX=(f(t)X-g^2(t)\nabla_x\log p(X,t))dt\]</span>
+其条件概率分布有着统一的形式。 <span id="edm_normal"></span><span class="math display">\[p(x_t|x_0)=\mathcal{N}(x_t|s(t)x_0,s^2(t)\sigma^2(t)I)\tag{11}\]</span>
+其中， <span class="math display">\[s(t)=\exp\left(\int_0^tf(\xi)d\xi\right),
+\sigma(t)=\sqrt{\int_0^t\frac{g^2(\xi)}{s^2(\xi)}d\xi}\]</span>
+从而其边缘分布为 <span class="math display">\[\begin{aligned}
+    p(x_t)&amp;=\int_{\mathbb{R}^d}p(x_t|x_0)p_\text{data}(x_0)dx_0\\
+    &amp;=\int_{\mathbb{R}^d}p_\text{data}(x_0)\left[\mathcal{N}(x;s(t)x_0,s^2(t)\sigma^2(t)I)\right]dx_0\\
+    &amp;=\int_{\mathbb{R}^d}p_\text{data}(x_0)\left[s(t)^{-d}\mathcal{N}(x/s(t);x_0,\sigma^2(t)I)\right]dx_0\\
+    &amp;=s(t)^{-d}\int_{\mathbb{R}^d}p_\text{data}(x_0)\mathcal{N}(x/s(t);x_0,\sigma^2(t)I)dx_0\\
+    &amp;=s(t)^{-d}\left[p_\text{data}\ast\mathcal{N}(0,\sigma^2(t)I)\right](x/s(t))
+\end{aligned}\]</span> 记被扰动后的分布为 <span
+class="math inline">\(p(x;\sigma)\)</span>，则有 <span class="math display">\[p(x;\sigma)=p_\text{data}\ast\mathcal{N}(0,\sigma^2(t)I),
+p(x_t)=s(t)^{-d}p(x/s(t);\sigma(t))\]</span> 我们可以重参数化用 <span
+class="math inline">\(s(t)\)</span> 和 <span
+class="math inline">\(\sigma(t)\)</span> 表示，则有 <span class="math display">\[f(t)=\frac{\dot{s}(t)}{s(t)},g(t)=s(t)\sqrt{2\dot\sigma(t)\sigma(t)}\]</span>
+代入得到的逆向过程对应的概率流ODE为 <span class="math display">\[dX=\left[\frac{\dot{s}(t)}{s(t)}X-s^2(t)\dot{\sigma}(t)\sigma(t)\nabla_x\log
+p\left(\frac{X}{s(t)};\sigma(t)\right)\right]dt\]</span> 上式为基于
+<span class="math inline">\(s(t)\)</span> 和 <span
+class="math inline">\(\sigma(t)\)</span> 的一般表示形式，当简化设定
+<span class="math inline">\(s(t)=1\)</span> 时，我们得到了EDM <span
+class="citation" data-cites="Karras2022edm">(Karras et al.
+2022)</span>的Eq.1如下 <span class="math display">\[dX=-\dot{\sigma}(t)\sigma(t)\nabla_X\log
+p(X;\sigma(t))dt\]</span> 直观地根据Eq. <a href="#edm_normal"
+data-reference-type="ref"
+data-reference="edm_normal">(11)</a>可知，改变 <span
+class="math inline">\(\sigma(t)\)</span> 为重参数化时间维度 <span
+class="math inline">\(t\)</span>，改变 <span
+class="math inline">\(s(t)\)</span> 为重参数化 <span
+class="math inline">\(X\)</span>。</p>
+<figure id="fig:edm">
+<img src="{{ '/notes/Stochastic_Differential_Equations/figures/edm.png' | relative_url }}" alt="Summary of the EDM framework" loading="lazy" />
+<figcaption>EDM <span class="citation"
+data-cites="Karras2022edm">(Karras et al. 2022)</span>
+框架的总结和整理，详细的推导参考EDM <span class="citation"
+data-cites="Karras2022edm">(Karras et al. 2022)</span>的Appendix
+C</figcaption>
+</figure>
+<h2 id="references" lang="en">References</h2>
+<div id="refs" lang="en" class="references csl-bib-body hanging-indent"
+data-entry-spacing="0" role="list">
+<div id="ref-Dabral2021sde" class="csl-entry" role="listitem">
+Dabral, Tanmaya Shekhar. 2021. <span>“Stochastic Differential Equations
+and Diffusion Models.”</span> September 28, 2021. <a
+href="https://www.vanillabug.com/posts/sde/">https://www.vanillabug.com/posts/sde/</a>.
+</div>
+<div id="ref-Ho2020ddpm" class="csl-entry" role="listitem">
+Ho, Jonathan, Ajay Jain, and Pieter Abbeel. 2020. <span>“Denoising
+Diffusion Probabilistic Models.”</span> In <em>Advances in Neural
+Information Processing Systems 33: Annual Conference on Neural
+Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020,
+Virtual</em>, edited by Hugo Larochelle, Marc’Aurelio Ranzato, Raia
+Hadsell, Maria-Florina Balcan, and Hsuan-Tien Lin. <a
+href="https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html">https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html</a>.
+</div>
+<div id="ref-Karras2022edm" class="csl-entry" role="listitem">
+Karras, Tero, Miika Aittala, Timo Aila, and Samuli Laine. 2022.
+<span>“Elucidating the Design Space of Diffusion-Based Generative
+Models.”</span> In <em>Advances in Neural Information Processing Systems
+35: Annual Conference on Neural Information Processing Systems 2022,
+NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022</em>,
+edited by Sanmi Koyejo, S. Mohamed, A. Agarwal, Danielle Belgrave, K.
+Cho, and A. Oh. <a
+href="http://papers.nips.cc/paper\_files/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html">http://papers.nips.cc/paper\_files/paper/2022/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html</a>.
+</div>
+<div id="ref-Sohl2015dpm" class="csl-entry" role="listitem">
+Sohl-Dickstein, Jascha, Eric A. Weiss, Niru Maheswaranathan, and Surya
+Ganguli. 2015. <span>“Deep Unsupervised Learning Using Nonequilibrium
+Thermodynamics.”</span> In <em>Proceedings of the 32nd International
+Conference on Machine Learning, <span>ICML</span> 2015, Lille, France,
+6-11 July 2015</em>, edited by Francis R. Bach and David M. Blei,
+37:2256–65. <span>JMLR</span> Workshop and Conference Proceedings.
+JMLR.org. <a
+href="http://proceedings.mlr.press/v37/sohl-dickstein15.html">http://proceedings.mlr.press/v37/sohl-dickstein15.html</a>.
+</div>
+<div id="ref-Song2019ncsn" class="csl-entry" role="listitem">
+Song, Yang, and Stefano Ermon. 2019. <span>“Generative Modeling by
+Estimating Gradients of the Data Distribution.”</span> In <em>Advances
+in Neural Information Processing Systems 32: Annual Conference on Neural
+Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019,
+Vancouver, BC, Canada</em>, edited by Hanna M. Wallach, Hugo Larochelle,
+Alina Beygelzimer, Florence d’Alché-Buc, Emily B. Fox, and Roman
+Garnett, 11895–907. <a
+href="https://proceedings.neurips.cc/paper/2019/hash/3001ef257407d5a371a96dcd947c7d93-Abstract.html">https://proceedings.neurips.cc/paper/2019/hash/3001ef257407d5a371a96dcd947c7d93-Abstract.html</a>.
+</div>
+<div id="ref-Song2021sde" class="csl-entry" role="listitem">
+Song, Yang, Jascha Sohl-Dickstein, Diederik P. Kingma, Abhishek Kumar,
+Stefano Ermon, and Ben Poole. 2020. <span>“Score-Based Generative
+Modeling Through Stochastic Differential Equations.”</span>
+<em>CoRR</em> abs/2011.13456. <a
+href="https://arxiv.org/abs/2011.13456">https://arxiv.org/abs/2011.13456</a>.
+</div>
+</div>
