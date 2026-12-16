@@ -34,11 +34,24 @@ My research focuses on multi-modal generation, especially 3D generation. I am al
 
 # 🚀 Projects
 
+<div class='paper-box'><div class='paper-box-image'><div><img src='images/seed3d3.png' alt="Exploded view of a camera model generated with Seed3D 3.0" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+[Seed3D 3.0: Finer Detail, More Control](https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control)
+
+Seed3D Team at ByteDance Seed
+
+[**Project Page**](https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control)
+
+- Seed3D 3.0 generates 3D assets from one to six reference images, with up to 4K geometry and 8K textures. Artists can choose from five levels of geometric detail, preview a design, and refine individual parts without regenerating the entire model.
+
+</div>
+</div>
+
 <div class='paper-box'><div class='paper-box-image'><div><img src='images/seed3d2.png' alt="Seed3D 2.0" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 [Seed3D 2.0: Advancing High-Fidelity Simulation-Ready 3D Content Generation](https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/pdf/Seed3D_v2.pdf)
 
-Seed3D Team
+Seed3D Team at ByteDance Seed
 
 [**Project Page**](https://seed.bytedance.com/seed3d_2_0)
 
@@ -51,7 +64,7 @@ Seed3D Team
 <div class='paper-box-text' markdown="1">
 [Seed3D 1.0: From Images to High-Fidelity Simulation-Ready 3D Assets](https://arxiv.org/pdf/2510.19944)
 
-Seed3D Team
+Seed3D Team at ByteDance Seed
 
 [**Project Page**](https://seed.bytedance.com/en/seed3d)
 
@@ -64,7 +77,7 @@ Seed3D Team
 <div class='paper-box-text' markdown="1">
 [Threestudio: A unified framework for 3D content generation](https://cg.cs.tsinghua.edu.cn/threestudio/ICCV2023_AI3DCC_threestudio.pdf)
 
-Threestudio Team
+Threestudio Team at Tsinghua University
 
 [**Project Page**](https://github.com/threestudio-project/threestudio)
 
@@ -164,4 +177,4 @@ Threestudio Team
 
 <hr />
 
-Last updated: 2026-12-07
+Last updated: 2026-12-16
